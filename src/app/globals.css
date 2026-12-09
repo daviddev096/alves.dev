@@ -1,0 +1,216 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* O tema escuro é ativado pela classe "dark" no <html> (veja ThemeToggle e o script do layout). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #12122b;
+  --mut: #6b6b80;
+  --body: #4a4a62;
+  --acc: #5b3fff;
+  --line: #e7e5df;
+  --rule: #12122b;
+  --soft: #f1eeff;
+  --hl: #7a7a92;
+  --field: #d9d8d2;
+  --btn: #12122b;
+  --btnfg: #ffffff;
+  --btnh: #5b3fff;
+  --code-bg: #12122b;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0f1020;
+  --fg: #ecedff;
+  --mut: #a3a5c4;
+  --body: #c4c6e0;
+  --acc: #8c7bff;
+  --line: #23254a;
+  --rule: #ecedff;
+  --soft: #1b1d40;
+  --hl: #8f92b8;
+  --field: #2f3266;
+  --btn: #ecedff;
+  --btnfg: #0f1020;
+  --btnh: #8c7bff;
+  --code-bg: #171935;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-mut: var(--mut);
+  --color-body: var(--body);
+  --color-acc: var(--acc);
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+  --color-soft: var(--soft);
+  --color-hl: var(--hl);
+  --color-field: var(--field);
+  --color-btn: var(--btn);
+  --color-btnfg: var(--btnfg);
+  --color-btnh: var(--btnh);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+::selection {
+  background: var(--acc);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+
+/* ---------- figurinhas animadas ---------- */
+.anim-spin {
+  animation: stk-spin 8s linear infinite;
+}
+.anim-bob {
+  animation: stk-bob 2s ease-in-out infinite;
+}
+.anim-pulse {
+  animation: stk-pulse 1.6s ease-in-out infinite;
+}
+.anim-wig {
+  animation: stk-wig 1.6s ease-in-out infinite;
+}
+
+@keyframes stk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes stk-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes stk-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.14);
+  }
+}
+@keyframes stk-wig {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .anim-spin,
+  .anim-bob,
+  .anim-pulse,
+  .anim-wig {
+    animation: none;
+  }
+}
+
+/* ---------- texto dos artigos (plugin typography + cores do tema) ---------- */
+.prose {
+  --tw-prose-body: var(--body);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--body);
+  --tw-prose-links: var(--acc);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--mut);
+  --tw-prose-bullets: var(--mut);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--fg);
+  --tw-prose-quote-borders: var(--acc);
+  --tw-prose-captions: var(--mut);
+  --tw-prose-code: var(--fg);
+  --tw-prose-pre-code: #e6e6f5;
+  --tw-prose-pre-bg: var(--code-bg);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+  font-size: 1.0625rem;
+}
+
+.prose :where(h2, h3) {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.prose :where(pre) {
+  border-radius: 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.prose :where(code):not(:where(pre *))::before,
+.prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+
+.prose :where(code):not(:where(pre *)) {
+  background: var(--soft);
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+/* cores do código (highlight.js) */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-doctag {
+  color: #a99bff;
+}
+.hljs-string,
+.hljs-regexp {
+  color: #2ee6a6;
+}
+.hljs-number,
+.hljs-literal {
+  color: #ffb020;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #8f92b8;
+  font-style: italic;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-built_in {
+  color: #7dd3fc;
+}
+.hljs-type,
+.hljs-title.class_ {
+  color: #ffb020;
+}
+.hljs-meta,
+.hljs-meta .hljs-keyword {
+  color: #ff5ca8;
+}

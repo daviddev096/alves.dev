@@ -1,0 +1,16 @@
+# dependências e build
+node_modules/
+.next/
+out/
+
+# variáveis locais (nunca suba chaves para o GitHub)
+.env
+.env.local
+.env.*.local
+
+# sistema e editor
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo
+.vercel/
