@@ -4,4 +4,4 @@ Espaço de aprendizado do David Alves: o registro da evolução nos estudos de *
 Feito com Next.js (App Router), TypeScript, Tailwind CSS v4 e artigos em MDX, com tema claro e escuro, busca, arquivo por mês e mural de recados com figurinhas animadas.
 
 Acesse: 
-https://alves-dev-omega.vercel.app/
+https://alvesdev.vercel.app/
