@@ -16,27 +16,19 @@ export default function SobrePage() {
       <div className="max-w-[600px] space-y-5 text-lg leading-relaxed text-body">
         {/* Edite este texto à vontade: é só o conteúdo desta página. */}
         <p>
-          Eu sou o David Alves, desenvolvedor em formação. Estudo Java, Spring Boot e Angular e
-          gosto de resolver as coisas pelo terminal.
+          Prazer, sou o David Alves. Sou graduando em Engenharia de Software e apaixonado por tecnologia.
         </p>
         <p>
-          O alves.dev é o meu espaço de aprendizado: aqui eu documento a minha evolução nos estudos
-          e passo adiante o que estou aprendendo. Ensinar o que se aprende é uma das minhas formas
-          de estudar.
+          O alves.dev é o meu espaço pessoal de aprendizado, criado para documentar minha evolução e compartilhar o conhecimento que venho adquirindo. Acredito que ensinar o que se aprende é uma das etapas mais eficientes do processo de estudo.
         </p>
         <p>
-          As postagens daqui, junto com os vídeos do Instagram e os posts do LinkedIn e do YouTube
-          Shorts, são esse registro. Java é o assunto principal, mas também entram engenharia e
-          computação em geral, inteligência artificial, notícias e curiosidades do mundo da
-          tecnologia.
+          Os artigos publicados aqui, somados aos conteúdos que produzo para o Instagram, LinkedIn e YouTube, compõem esse registro contínuo. Falo sobre programação, engenharia de software, computação, inteligência artificial e novidades da tecnologia.
         </p>
         <p>
-          Estou aprendendo junto com quem lê: se achar algum erro ou tiver uma sugestão, deixe um
-          recado no mural.
+          Este espaço está em constante evolução. Caso você encontre algum erro ou tenha sugestões de melhoria, fique à vontade para deixar um recado no mural.
         </p>
         <p>
-          Também toco a DTech, uma assistência técnica de informática em domicílio em São Luís (MA).
-        </p>
+          Paralelamente aos estudos, também atuo na gestão da DTech, prestando serviços de assistência técnica em informática em domicílio em São Luís (MA).        </p>
         <p>
           Código e projetos:{' '}
           <a href={SITE.github} className="font-semibold text-acc underline underline-offset-4">
